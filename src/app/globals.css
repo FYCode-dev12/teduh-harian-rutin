@@ -19,24 +19,27 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 h1,
 h2,
 .brand {
   font-family: var(--font-serif), Georgia, serif;
-  line-height: 1.2;
+  font-variation-settings: "SOFT" 100;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: 2rem;
+  font-size: clamp(2.1rem, 9.5vw, 2.75rem);
 }
 
 h2 {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   margin: 0 0 0.5rem;
 }
 
@@ -49,7 +52,7 @@ h2 {
 
 .brand {
   margin: 1rem 0 0;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 700;
 }
 

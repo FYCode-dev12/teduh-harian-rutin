@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Literata } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const sans = Figtree({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Literata({ variable: "--font-serif", subsets: ["latin"] });
+const sans = Plus_Jakarta_Sans({ variable: "--font-sans", subsets: ["latin"] });
+const serif = Fraunces({ variable: "--font-serif", subsets: ["latin"], axes: ["SOFT", "opsz"] });
 
 export const metadata: Metadata = {
   title: "THR: Jadwal Baca Alkitab Harian",
