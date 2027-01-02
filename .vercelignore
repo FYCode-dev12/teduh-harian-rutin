@@ -1,4 +1,4 @@
-docs
-.claude
-assets
-supabase
+/docs
+/.claude
+/assets
+/supabase
