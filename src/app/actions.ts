@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getDailyReading } from "@/lib/daily-reading";
+import { formatReference } from "@/lib/passage";
 import { parseProfileForm, type ProfileFormState } from "@/lib/profile-form";
 import { requireUser } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
@@ -62,4 +64,31 @@ export async function updateProfile(_: ProfileFormState, form: FormData): Promis
   }
   revalidatePath("/", "layout");
   return { saved: true };
+}
+
+export type MarkReadState = { error?: string };
+
+export async function markRead(_: MarkReadState, form: FormData): Promise<MarkReadState> {
+  const { supabase, claims } = await requireUser();
+  const reading = await getDailyReading();
+
+  // Layar yang dibuka kemarin tidak boleh menandai amplop hari ini.
+  if (form.get("date") !== reading.today) {
+    revalidatePath("/");
+    return { error: "Harinya sudah berganti. Ini amplop yang baru." };
+  }
+
+  const { error } = await supabase.from("reading_logs").insert({
+    user_id: claims.sub,
+    group_id: reading.groupId,
+    reading_date: reading.today,
+    reference: formatReference(reading.passage),
+  });
+  // 23505: sudah ditandai, misalnya dari perangkat lain.
+  if (error && error.code !== "23505") {
+    console.error("tandai bacaan gagal", error.code, error.message);
+    return { error: SAVE_FAILED };
+  }
+  revalidatePath("/");
+  return {};
 }
