@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { signInWithGoogle } from "@/app/actions";
+import { Brand } from "@/components/brand";
+import { SubmitButton } from "@/components/submit-button";
+
+export const metadata: Metadata = { title: "Masuk ke THR" };
+
+async function LoginError({ searchParams }: Pick<PageProps<"/masuk">, "searchParams">) {
+  const { gagal } = await searchParams;
+  return gagal ? (
+    <p role="alert" className="message error">
+      Masuknya belum berhasil. Coba sekali lagi, ya.
+    </p>
+  ) : null;
+}
+
+export default function LoginPage({ searchParams }: PageProps<"/masuk">) {
+  return (
+    <main className="page">
+      <Brand />
+      <h1>THR biasanya setahun sekali. Yang ini cair tiap hari.</h1>
+      <p>Satu perikop Alkitab, satu hari, pelan-pelan. Kalau kemarin bolong, hari ini mulai lagi.</p>
+      <form action={signInWithGoogle}>
+        <SubmitButton secondary>
+          <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z" />
+            <path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.7 7.2l7.7 6C44.4 38 47 32 47 24.6z" />
+            <path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z" />
+            <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z" />
+          </svg>
+          Masuk dengan Google
+        </SubmitButton>
+      </form>
+      <Suspense>
+        <LoginError searchParams={searchParams} />
+      </Suspense>
+    </main>
+  );
+}
